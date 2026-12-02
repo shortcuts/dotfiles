@@ -9,16 +9,24 @@ function cleandisk -d "Free disk on the agent mini: caches, tmp, stale worktree 
             echo "skip: more than 20 GiB free"
             return
         end
+        # launchd runs this hourly so a fast fill is caught; above 5 GiB one wipe a day keeps caches warm.
+        set -l stamp ~/.local/state/cleandisk.stamp
+        if test $before -gt 5242880; and test -n "$(find $stamp -mtime -1 2>/dev/null)"
+            echo "skip: cleaned less than a day ago"
+            return
+        end
         # Wiping a cache or a build directory under a running build breaks it.
         # Agents build all day, so below 5 GiB a full disk costs more than a broken build.
+        # -f matches the environment too, and every mise shell has gradle on PATH: match the client classes.
         if test $before -gt 5242880
             and begin
                 pgrep -xq 'cargo|rustc|brew|mise|npm|pnpm|yarn|bun|uv|pip|go|make|cmake|ninja|clang|cc|ld|zig|swiftc|swift-build|xcodebuild'
-                or pgrep -qf 'gradle|idf\.py'
+                or pgrep -qf 'org\.gradle\.wrapper\.GradleWrapperMain|org\.gradle\.launcher\.GradleMain|idf\.py'
             end
             echo "skip: a build tool is running"
             return
         end
+        mkdir -p (dirname $stamp); and touch $stamp
     end
 
     rmgradle
@@ -28,6 +36,8 @@ function cleandisk -d "Free disk on the agent mini: caches, tmp, stale worktree 
     if not $auto
         rm -rf ~/.espressif
         command -q rustup; and rustup toolchain list | string match -q 'esp*'; and rustup toolchain uninstall esp
+        # Offline go builds need the module cache, so unattended runs keep it.
+        command -q go; and go clean -modcache
     end
     rm -rf ~/.cargo/registry/cache ~/.cargo/registry/src ~/.cargo/git/checkouts
 
@@ -52,9 +62,9 @@ function cleandisk -d "Free disk on the agent mini: caches, tmp, stale worktree 
         set -l repo (dirname $gitdir)
         # Prune only drops registrations whose directory is gone, so live worktrees stay.
         git -C $repo worktree prune
-        # Agents leave worktrees behind; their build output is the bulk. Entry 1 is the main checkout.
+        # Agents leave worktrees behind; their build output is the bulk. A main checkout idle for 2 days goes too.
         set -l trees (git -C $repo worktree list --porcelain | string replace -rf '^worktree ' '')
-        for tree in $trees[2..-1]
+        for tree in $trees
             test -z (find $tree \( -path $tree/target -o -path $tree/node_modules \) -prune -o -type f -mtime -2 -print -quit 2>/dev/null); or continue
             rm -rf $tree/target $tree/node_modules
         end

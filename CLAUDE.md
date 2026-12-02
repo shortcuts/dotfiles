@@ -19,8 +19,8 @@ tool the mini needs to `config.toml`, any other tool to `config.mac.toml`.
 
 `lite_headless` in `install.sh` sets the mini up as a headless box: no sleep, restart after
 power loss, Spotlight off. It also installs LaunchDaemons that run at boot with no login:
-`com.shortcuts.rex-server` and `com.shortcuts.cleandisk` (daily `cleandisk --auto`, which
-cleans only below 20 GiB free). Tailscale replaces the old WireGuard tunnel: each lite run
+`com.shortcuts.rex-server` and `com.shortcuts.cleandisk` (hourly `cleandisk --auto`, which
+cleans below 20 GiB free at most once a day, and every hour below 5 GiB). Tailscale replaces the old WireGuard tunnel: each lite run
 removes `com.shortcuts.vpn`, and the `vpn` fish function stays for manual use. Logs: `~/Library/Logs/com.shortcuts.*.log`.
 
 `lite_prune` removes the full-Mac leftovers (GUI casks, mac-only brew packages, mac-only mise

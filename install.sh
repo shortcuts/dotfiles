@@ -352,9 +352,10 @@ lite_headless() {
         echo "rex not found, skipping rex server daemon"
     fi
 
-    # Daily check; cleandisk --auto does nothing above 20 GiB free. A login shell gives it mise's PATH.
+    # Hourly check: an agent build day can fill the disk between two daily runs.
+    # cleandisk --auto does nothing above 20 GiB free. A login shell gives it mise's PATH.
     install_daemon com.shortcuts.cleandisk \
-        '  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>4</integer><key>Minute</key><integer>0</integer></dict>
+        '  <key>StartInterval</key><integer>3600</integer>
   <key>Nice</key><integer>10</integer>
   <key>LowPriorityIO</key><true/>
 ' "$(command -v fish)" -l -c 'cleandisk --auto'
