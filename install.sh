@@ -88,7 +88,15 @@ EOF
     # Lite drops what it does not install first, so `brew upgrade` skips those packages.
     [[ $PLATFORM == lite ]] && lite_prune
 
-    brew update && brew upgrade
+    # Homebrew ships no Intel bottles: every upgrade compiles from source (sdl3, ffmpeg, cmake) for hours.
+    # Intel installs only what is missing, and `brew install` leaves installed formulae as they are.
+    # Upgrade one by hand with `brew upgrade <name>`.
+    if [[ $(uname -m) == x86_64 ]]; then
+        export HOMEBREW_NO_INSTALL_UPGRADE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
+        brew update
+    else
+        brew update && brew upgrade
+    fi
 
     reduce_ui
 }
@@ -176,8 +184,9 @@ lite_pre() {
     # luarocks and lua serve no-neck-pain.nvim; clang-format serves pgpemu's `make format`.
     # wireguard-tools serves the `vpn` fish function, which no daemon starts anymore.
     # btop is the mini's resource monitor.
-    # tailscale is a brew formula: mise's darwin build is the GUI app binary, with no tailscaled.
-    brew install fish coreutils lua luarocks clang-format wireguard-tools btop defaultbrowser tailscale
+    # Tailscale comes from the standalone Tailscale.app, installed by hand: brew's formula compiles Go on Intel.
+    # Auto-login starts the app at boot, so the headless mini stays reachable.
+    brew install fish coreutils lua luarocks clang-format wireguard-tools btop defaultbrowser
 
     brew install --cask font-jetbrains-mono-nerd-font \
         android-commandlinetools android-platform-tools
@@ -205,7 +214,7 @@ lite_prune() {
     done
     # --zap also deletes app data: Docker images, browser profiles.
     for pkg in aerospace ghostty openvpn-connect obsidian stats docker-desktop google-chrome \
-        spotify bambu-studio tailscale-app openmtp font-hack-nerd-font font-lilex-nerd-font font-fira-mono-nerd-font; do
+        spotify bambu-studio openmtp font-hack-nerd-font font-lilex-nerd-font font-fira-mono-nerd-font; do
         [[ $casks == *" $pkg "* ]] && brew uninstall --cask --zap "$pkg"
     done
     brew tap | grep -qixE 'felixkratz/formulae|nikitabobko/tap' &&
@@ -363,8 +372,6 @@ lite_headless() {
     # Tailscale replaced the WireGuard tunnel: drop the daemon an earlier run installed.
     sudo launchctl bootout system/com.shortcuts.vpn 2>/dev/null
     sudo rm -f /Library/LaunchDaemons/com.shortcuts.vpn.plist
-    # As root, brew services installs a LaunchDaemon: tailscaled runs at boot with no login.
-    sudo "$(command -v brew)" services start tailscale >/dev/null
     # One Space with no automatic reordering: a headless box needs no Mission Control.
     # Extra Spaces already created stay until removed by hand in Mission Control.
     set_default com.apple.spaces spans-displays bool 1
