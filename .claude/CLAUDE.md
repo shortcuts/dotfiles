@@ -11,6 +11,17 @@ Project instructions add to these guidelines.
   "write the test that reproduces it, then make it pass." Loop until it is green.
 - Never add `Co-Authored-By` or "Generated with Claude Code" lines to commit messages or PR
   bodies. Subagents follow this rule too.
+- The code is the source of truth. When a doc and the code disagree, fix the doc, unless
+  the code is a demonstrable bug. Before you build something a doc promises, check the
+  code and git history for why it is absent.
+- A script you run more than once goes into a git-tracked file in the repo, not a
+  one-liner in the transcript. A future agent must be able to rerun it.
+- Show visual output as a published artifact link, never a local path: the user often
+  works from another laptop over Rex. For a visual choice, publish a side-by-side page
+  first, then ask.
+- Paid model or generation calls run only in a session with the user present. Never put
+  them in a radin backlog entry or a radin-batch run.
+- Write backend services and servers in Go.
 
 ## Testing strategy
 
@@ -21,6 +32,7 @@ Before you add or change a test, answer these questions. A missing answer means 
 2. Which regression makes it fail?
 3. Why does no existing test catch that regression? Add a row to an existing table test instead of a near-copy.
 4. Does it need an export, flag or hook that no production caller uses? Test at the real boundary instead.
+5. Can a unit test catch the same regression? Then write the unit test. A smoke test covers only wiring that cannot be isolated.
 
 Do not add a test that:
 
