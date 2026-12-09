@@ -27,20 +27,15 @@ re-explaining it.
 
 ## Explain WHY, never WHAT
 
-Comments, commit messages, docs, PR descriptions.
+Commit messages, docs, PR descriptions. Code comments follow
+`~/.radin/hosts/claude/lib/radin-comment-rule.md`; radin's PostToolUse hook injects it on
+each edit that adds a comment.
 
 - The code shows WHAT. Write only the WHY: the constraint, the tradeoff, the
   reason this is not the obvious way.
-- Write a comment only where a reader asks "why is it like this?" — never a
-  section header, never a restatement of the next line.
-- One line. A longer comment means the code needs a rewrite.
 - **Commit messages:** subject says what changed. Body says only why. Obvious
   why, no body.
 
-Test each comment: delete it and reread the code. Nothing lost, leave it
-deleted.
-
 ## Scope note
 
-Chat prose terseness comes from elsewhere. A fragment answer is fine. A
-fragment comment that hides the WHY is not.
+Chat prose terseness comes from elsewhere. A fragment answer is fine.
