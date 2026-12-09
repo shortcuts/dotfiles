@@ -157,6 +157,15 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/k/.radin/bin/radin hook comments"
+          }
+        ]
       }
     ],
     "SubagentStart": [
