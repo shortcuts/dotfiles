@@ -55,7 +55,7 @@
     "defaultMode": "auto",
     "disableBypassPermissionsMode": "disable"
   },
-  "model": "opus",
+  "model": "sonnet",
   "hooks": {
     "PreToolUse": [
       {
@@ -194,7 +194,8 @@
     "obsidian@obsidian-skills": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "dashboard-design@dashboard-design-skill": true,
-    "typesafe@typesafe-ai": true
+    "typesafe@typesafe-ai": true,
+    "emil@emilkowalski": true
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -237,6 +238,12 @@
       "source": {
         "source": "github",
         "repo": "typesafe-ai/skills"
+      }
+    },
+    "emilkowalski": {
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills"
       }
     }
   },
