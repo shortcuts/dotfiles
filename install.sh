@@ -325,6 +325,21 @@ lite_headless() {
         echo "no ~/.ssh/authorized_keys, SSH password login stays on"
     fi
 
+    # Stealth drops LAN probes. Signed software stays allowed: sshd, Tailscale and the
+    # notarized Rex server keep their inbound ports, so the remote ways in survive.
+    sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on >/dev/null
+    sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on >/dev/null
+
+    # On Wi-Fi the mini kept dropping into a failed ad-hoc join while its cable sat unused.
+    # Only when the default route runs over a live wired link: a tunnel has no media
+    # status, and a mini without a cable keeps its only network.
+    local wifi wan
+    wifi=$(networksetup -listallhardwareports | awk '/Wi-Fi/{getline; print $2}')
+    wan=$(route -n get default 2>/dev/null | awk '/interface:/{print $2}')
+    if [[ -n $wan && $wan != "$wifi" && $(ifconfig "$wan") == *"status: active"* ]]; then
+        networksetup -setairportpower "$wifi" off
+    fi
+
     # After a power loss the mini boots to the login screen: the login keychain stays locked,
     # so claude's token and the ssh keys are unavailable. Auto-login needs FileVault off.
     if [[ $(fdesetup status) == *"is Off"* ]]; then
