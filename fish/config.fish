@@ -40,6 +40,8 @@ set -gx EDITOR nvim
 set -gx LG_CONFIG_FILE $HOME/.config/lazygit/config.yml
 set -gx VAULT_ADDR https://vault.algolia.net
 set -gx GOPRIVATE github.com/algolia/*
+# claude-seo plugin rejects Python 3.15; the glob matches arm64 and x86_64 uv installs.
+set -gx CLAUDE_SEO_PYTHON $HOME/.local/share/uv/python/cpython-3.14-macos-*/bin/python3.14
 
 
 # Subshells inherit the env from the first shell; skip the brew spawn then

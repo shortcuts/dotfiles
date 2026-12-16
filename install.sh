@@ -154,7 +154,7 @@ mac_pre() {
 
     brew install --cask font-lilex-nerd-font font-jetbrains-mono-nerd-font font-fira-mono-nerd-font \
         docker-desktop android-commandlinetools android-platform-tools \
-        google-chrome spotify bambu-studio tailscale-app
+        google-chrome spotify bambu-studio tailscale-app blender
     brew install lua
 }
 
@@ -214,7 +214,7 @@ lite_prune() {
     done
     # --zap also deletes app data: Docker images, browser profiles.
     for pkg in aerospace ghostty openvpn-connect obsidian stats docker-desktop google-chrome \
-        spotify bambu-studio openmtp font-hack-nerd-font font-lilex-nerd-font font-fira-mono-nerd-font; do
+        spotify bambu-studio blender openmtp font-hack-nerd-font font-lilex-nerd-font font-fira-mono-nerd-font; do
         [[ $casks == *" $pkg "* ]] && brew uninstall --cask --zap "$pkg"
     done
     brew tap | grep -qixE 'felixkratz/formulae|nikitabobko/tap' &&

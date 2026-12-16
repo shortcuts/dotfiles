@@ -44,6 +44,7 @@ lazydocker = "0.25.2"
 ko = "0.19.1"
 minikube = "1.39.0"
 mkcert = "1.4.4"
+opencode = "2.5.1"
 pipx = "1.18.11"
 pnpm = "12"
 poetry = "2.5.1"
@@ -67,6 +68,7 @@ yq = "4.54.1"
 # Python 3.14: azure-cli's pymsalruntime dependency has no cp315 wheel yet, and python floats to 3.15.
 "pypi:azure-cli" = { version = "2.91.0", uvx_args = "--python 3.14" }
 "npm:markdownlint-cli2" = "0.24.0" # nvim diagnostics (nvim/lua/plugins/md.lua).
+"npm:@remotion/cli" = "4.0.549" # media rendering. Stay on 4.x: 5.0 changes the licence.
 "conda:bash" = "5.3"      # macOS ships bash 3.2; Metis scripts use `declare -A` and `mapfile`.
 "conda:postgresql" = "18.6"  # psql only; the server itself runs in Docker.
 "conda:ffmpeg" = "9.1.0" # media rendering needs the ffmpeg and ffprobe binaries.

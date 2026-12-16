@@ -3,6 +3,7 @@
   "cleanupPeriodDays": 7,
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_SEO_LOCAL_TARGETS": "p1.localhost:8080,p2.localhost:8080,p3.localhost:8080",
     "CBM_HOOK_DEADLINE_MS": "8000"
   },
   "attribution": {
@@ -55,7 +56,7 @@
     "defaultMode": "auto",
     "disableBypassPermissionsMode": "disable"
   },
-  "model": "sonnet",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -204,7 +205,9 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "dashboard-design@dashboard-design-skill": true,
     "typesafe@typesafe-ai": true,
-    "emil@emilkowalski": true
+    "emil@emilkowalski": true,
+    "claude-seo@agricidaniel-claude-seo": true,
+    "marketing-skills@marketingskills": true
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -254,6 +257,18 @@
         "source": "github",
         "repo": "emilkowalski/skills"
       }
+    },
+    "agricidaniel-claude-seo": {
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo"
+      }
+    },
+    "marketingskills": {
+      "source": {
+        "source": "github",
+        "repo": "coreyhaines31/marketingskills"
+      }
     }
   },
   "outputStyle": "STE",
@@ -291,6 +306,7 @@
     }
   },
   "theme": "dark",
+  "switchModelsOnFlag": false,
   "remoteControlAtStartup": false,
   "agentPushNotifEnabled": true
 }
